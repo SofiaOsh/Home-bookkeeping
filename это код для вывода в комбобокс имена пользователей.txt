@@ -1,0 +1,26 @@
+ this.StartPosition = FormStartPosition.CenterScreen;
+
+            SQLiteFactory factory = (SQLiteFactory)DbProviderFactories.GetFactory("System.Data.SQLite");
+            SQLiteConnection connection = new SQLiteConnection();
+            SQLiteCommand command = new SQLiteCommand();
+
+            connection = (SQLiteConnection)factory.CreateConnection();
+            connection.ConnectionString = "Data Source=Setting.db";
+            connection.Open();
+
+            command.Connection = connection;
+
+            command.CommandText = String.Format("SELECT Name FROM NameUser");
+            command.ExecuteNonQuery();
+
+            SQLiteDataReader reader = command.ExecuteReader();
+
+            int count = reader.FieldCount;
+
+            while (reader.Read())
+            {
+                object getname = reader[0];
+                comboBox1.Items.Add(getname);
+            }
+            comboBox1.SelectedItem = 0;
+            reader.Close();
